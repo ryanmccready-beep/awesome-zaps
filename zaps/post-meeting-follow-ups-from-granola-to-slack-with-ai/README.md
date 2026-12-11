@@ -4,6 +4,8 @@ Within about an hour of each meeting you record in Granola, you get a Slack DM w
 
 **Apps:** Granola, Slack, AI by Zapier, Schedule by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then a meeting's decisions and action items arrive in a Slack DM with a draft follow-up email](../../.github/demos/post-meeting-follow-ups-from-granola-to-slack-with-ai.gif)
+
 **Needs:** Granola Business or Enterprise. The free plan has no API access, and the Zap reads your notes through Granola's API.
 
 Granola's paid plans can write a follow-up email inside the app. This Zap sends one to you in Slack with the action items, so you don't have to open Granola. You can also change the prompt that writes it.
