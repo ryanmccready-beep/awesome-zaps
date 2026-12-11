@@ -48,7 +48,7 @@ Build with Zapier MCP. If the user wants the Zap kept in their project, copy thi
 
 ## Test it
 
-Point `SLACK_CHANNEL` at a test channel or the user's own DM for the test. Run this sample as a draft test (`run_workflow_draft` in Zapier MCP), using the labels in `FIELDS` as the keys:
+Point `SLACK_CHANNEL` at a test channel (C…) for the test. The Slack step posts to channels only, so a DM won't work. Run this sample as a draft test (`run_workflow_draft` in Zapier MCP), using the labels in `FIELDS` as the keys:
 
 ```json
 {
