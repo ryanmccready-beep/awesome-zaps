@@ -4,7 +4,7 @@ Every reply to your nurture emails gets routed and drafted by AI with the thread
 
 **Apps:** Gmail, Salesforce, AI by Zapier, Slack
 
-**Based on:** [How Proof runs inbound replies with Next-Gen Zaps](https://zapier.com/blog/proof-next-gen-zaps/) on zapier.com
+**Based on:** [How a GTM engineer at Proof runs inbound sales replies without opening the Zapier editor](https://zapier.com/blog/proof-next-gen-zaps/) on zapier.com
 
 ## Install
 
