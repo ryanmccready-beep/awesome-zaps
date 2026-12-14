@@ -4,7 +4,7 @@ Within about an hour of each meeting you record in Granola, you get a Slack DM w
 
 **Apps:** Granola, Slack, AI by Zapier, Schedule by Zapier
 
-![Demo: Claude builds this Zap from a prompt and this template's link, then a meeting's decisions and action items arrive in a Slack DM with a draft follow-up email](../../.github/demos/post-meeting-follow-ups-from-granola-to-slack-with-ai.gif)
+![Demo: Claude builds this Zap from a prompt and this template's link, then a meeting's decisions and action items arrive in a Slack DM with a draft follow-up email](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/9fe0c2cbe4ccbde0885d9183fb0dd0c1615daab1/post-meeting-follow-ups-from-granola-to-slack-with-ai.gif)
 
 **Needs:** Granola Business or Enterprise. The free plan has no API access, and the Zap reads your notes through Granola's API.
 

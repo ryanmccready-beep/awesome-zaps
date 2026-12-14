@@ -4,7 +4,7 @@ Every morning, AI by Zapier searches job boards and social posts for jobs that n
 
 **Apps:** AI by Zapier, Slack, Schedule by Zapier
 
-![Demo: Claude builds this Zap from a prompt and this template's link, then a Slack alert flags two job posts that use Zapier's name and don't match an open role](../../.github/demos/alert-slack-to-fake-job-posts-using-your-company-name.gif)
+![Demo: Claude builds this Zap from a prompt and this template's link, then a Slack alert flags two job posts that use Zapier's name and don't match an open role](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/9fe0c2cbe4ccbde0885d9183fb0dd0c1615daab1/alert-slack-to-fake-job-posts-using-your-company-name.gif)
 
 ## Install
 

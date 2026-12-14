@@ -4,7 +4,7 @@ Every Friday, AI by Zapier writes your weekly update from what you did in Slack,
 
 **Apps:** Slack, Gmail, Google Calendar, AI by Zapier, Schedule by Zapier
 
-![Demo: Claude builds this Zap from a prompt and this template's link, then on Friday the weekly update posts in Slack with your wins first](../../.github/demos/post-your-weekly-update-to-slack-with-ai.gif)
+![Demo: Claude builds this Zap from a prompt and this template's link, then on Friday the weekly update posts in Slack with your wins first](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/9fe0c2cbe4ccbde0885d9183fb0dd0c1615daab1/post-your-weekly-update-to-slack-with-ai.gif)
 
 ## Install
 
