@@ -19,7 +19,7 @@ The Zap's code lives at https://github.com/zapier/awesome-zaps/tree/main/zaps/dm
 
 1. **Trigger:** a new response is submitted to the user's form (`google-forms`, `new_form_response`). The form is set on the trigger.
 2. **Google Forms:** reads the form's name and its questions, in form order, so each answer can be shown under its question title. The trigger delivers each answer under a question ID with no title.
-3. **Code:** builds one message. The first line is `New response to <form name>` in bold. If the form collects email addresses, the next line says who sent it. Then each answered question appears as `*Question*: answer`, in form order. Blank answers are skipped, answers with several picks are joined with commas, and each row of a grid question gets its own line. A response with no answers stops the run and sends nothing.
+3. **Code:** builds one message. The first line is `New response to <form name>` in bold. If the form collects email addresses, the next line says who sent it. Then each answered question appears as `*Question*: answer`, in form order. Blank answers are skipped, answers with several picks are joined with commas, and each row of a grid question gets its own line as `*Question (Row)*: answer`. A response with no answers stops the run and sends nothing.
 4. **Slack:** finds the user from their Slack connection and sends them the message as a DM, ending with a link to all of the form's responses. Answers are escaped, so a respondent's text can't turn into a link or a mention.
 
 ## Ask the user
@@ -43,14 +43,14 @@ Build with Zapier MCP. If the user wants the Zap kept in their project, copy thi
 
 ## Test it
 
-Run it once as a draft test before publishing (`run_workflow_draft` in Zapier MCP). The message only ever goes to the user, so the test is safe. The trigger sends answers keyed by question ID, so read the form's question IDs first (the `get-form-questions` step's output, or the Google Forms API) and put real ones in place of these placeholders:
+Run it once as a draft test before publishing (`run_workflow_draft` in Zapier MCP). The message only ever goes to the user, so the test is safe. The trigger sends each answer as text keyed by question ID, with several picks already joined into one string. Read the form's question IDs first (the `get-form-questions` step's output, or the Google Forms API) and put real ones in place of these placeholders:
 
 ```json
 {
   "responseId": "install-test",
   "respondentEmail": "you@example.com",
   "<first question ID>": "[install-test] An answer",
-  "<second question ID>": ["Option A", "Option B"]
+  "<second question ID>": "Option A, Option B"
 }
 ```
 

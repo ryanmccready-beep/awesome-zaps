@@ -88,7 +88,7 @@ function answerText(value: unknown): string {
   return String(value).trim();
 }
 
-// Grid questions hold one question per row, titled "Question: Row".
+// Grid questions hold one question per row, titled "Question (Row)".
 function listQuestions(form: z.infer<typeof FormSchema>): Question[] {
   return form.items.flatMap((item) => {
     if (item.questionItem) {
@@ -96,7 +96,7 @@ function listQuestions(form: z.infer<typeof FormSchema>): Question[] {
     }
     return (item.questionGroupItem?.questions ?? []).map((row) => ({
       id: row.questionId,
-      title: `${item.title}: ${row.rowQuestion?.title ?? ""}`,
+      title: `${item.title} (${row.rowQuestion?.title ?? ""})`,
     }));
   });
 }
