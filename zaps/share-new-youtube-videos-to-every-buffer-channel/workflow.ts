@@ -23,6 +23,10 @@ function channelInstructions(label: string): string {
 Match length and style typical for ${label}. Examples (not rules): a short line with the link fits many short-form networks; a few sentences fit longer-form ones. Do not invent facts beyond the description. Include the link once in the post text.`;
 }
 
+// Buffer has no link field; the link rides in the post text.
+const withLink = (post: string, link: string): string =>
+  link && !post.includes(link) ? `${post}\n\n${link}` : post;
+
 const InputSchema = z
   .object({
     id: z.string().nullable().optional(),
@@ -96,8 +100,8 @@ const workflow = defineDurable(
               organizationId: BUFFER_ORGANIZATION_ID,
               channelId: channel.channelId,
               method: BUFFER_SHARE_METHOD,
-              text: post,
-              attachment: link,
+              text: withLink(post, link),
+              attachment: "no",
             },
           }),
       );
