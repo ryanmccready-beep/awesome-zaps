@@ -69,10 +69,13 @@ const workflow = defineDurable(
               channelId,
               method: BUFFER_SHARE_METHOD,
               text,
-              attachment: link,
               ...(imageUrl
-                ? { image: imageUrl, image_alttext: title || link }
-                : {}),
+                ? {
+                    attachment: "image",
+                    image: imageUrl,
+                    image_alttext: title || link,
+                  }
+                : { attachment: "no" }),
             },
           }),
       );
