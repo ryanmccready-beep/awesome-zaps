@@ -20,9 +20,6 @@ const CHANNEL_IDS: Record<string, string> = {
   ["REPLACE_CHANNEL_LABEL"]: "REPLACE_BUFFER_CHANNEL_ID", // Ask the user which label appears in the channel column for this Buffer profile, then look up channelId with their Buffer connection.
 };
 
-// scheduling_type is required when method is schedule; confirm allowed values with inspect_zapier_actions on the user's Buffer connection.
-const SCHEDULING_TYPE = "custom";
-
 const InputSchema = z.object({}).loose();
 
 function cell(input: Record<string, unknown>, key: string): string {
@@ -87,7 +84,7 @@ const workflow = defineDurable(
       };
     }
 
-    const attachment = ATTACHMENT_HEADER.startsWith("REPLACE_")
+    const imageUrl = ATTACHMENT_HEADER.startsWith("REPLACE_")
       ? ""
       : cell(values, ATTACHMENT_HEADER);
     const tags = tagList(cell(values, TAGS_HEADER), TAGS_HEADER);
@@ -105,9 +102,10 @@ const workflow = defineDurable(
             channelId,
             method: "schedule",
             text,
-            scheduling_type: SCHEDULING_TYPE,
             scheduled_at: scheduledAt,
-            ...(attachment ? { attachment } : {}),
+            ...(imageUrl
+              ? { attachment: "image", image: imageUrl }
+              : { attachment: "no" }),
             ...(tags.length > 0 ? { tags } : {}),
           },
         }),

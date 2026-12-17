@@ -4,7 +4,7 @@ export const STATUS_HEADER = "REPLACE_STATUS_HEADER"; // Ask the user which colu
 export const POST_TEXT_HEADER = "REPLACE_POST_TEXT_HEADER"; // Ask the user which column header holds the post copy, exactly as written in the sheet's first row.
 export const SCHEDULED_AT_HEADER = "REPLACE_SCHEDULED_AT_HEADER"; // Ask the user which column header holds the publish time, exactly as written in the sheet's first row.
 export const CHANNEL_HEADER = "REPLACE_CHANNEL_HEADER"; // Ask the user which column header names the Buffer channel for each row, exactly as written in the sheet's first row.
-export const ATTACHMENT_HEADER = "REPLACE_ATTACHMENT_HEADER"; // Optional. Ask the user which column header holds an image or media URL, exactly as written in the sheet's first row. Leave as REPLACE_ATTACHMENT_HEADER and leave the column blank on every row when unused.
+export const ATTACHMENT_HEADER = "REPLACE_ATTACHMENT_HEADER"; // Optional. Ask the user which column header holds an image URL, exactly as written in the sheet's first row. Leave as REPLACE_ATTACHMENT_HEADER and leave the column blank on every row when unused.
 export const TAGS_HEADER = "REPLACE_TAGS_HEADER"; // Optional. Ask the user which column header holds comma-separated Buffer tags, exactly as written in the sheet's first row. Leave as REPLACE_TAGS_HEADER when unused.
 
 export const BUFFER_ORGANIZATION_ID = "REPLACE_BUFFER_ORGANIZATION_ID"; // Ask the user which Buffer organization owns the channels, then look up organizationId with their Buffer connection.

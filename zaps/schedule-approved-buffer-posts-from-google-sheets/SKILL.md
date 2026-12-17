@@ -41,7 +41,7 @@ Each `REPLACE_…` value is set per person. Resolve names to IDs with the user's
 
 Optional columns: set `REPLACE_ATTACHMENT_HEADER` and `REPLACE_TAGS_HEADER` in `config.ts` only when the sheet has those columns; leave the `REPLACE_` placeholders when unused.
 
-Also review with the user: `APPROVED_VALUE` in `config.ts` (default `Approved`), each `CHANNEL_IDS` entry for every channel label they use, and `SCHEDULING_TYPE` in `workflow.ts` after sampling Buffer's "Add to Queue" action with `method` set to Schedule Post.
+Also review with the user: `APPROVED_VALUE` in `config.ts` (default `Approved`), and each `CHANNEL_IDS` entry for every channel label they use.
 
 Before the first test, read the sheet's header row with their Google Sheets connection and set every header constant in `config.ts` to match exactly.
 
