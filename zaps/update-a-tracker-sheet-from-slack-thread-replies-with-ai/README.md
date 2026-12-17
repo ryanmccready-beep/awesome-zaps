@@ -4,6 +4,8 @@ When a reply in a Slack thread moves a piece of work along, like a handoff for r
 
 **Apps:** Slack, Google Sheets, AI by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then a reply in a Slack thread moves the matching Google Sheets row from Drafting to In review](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/update-a-tracker-sheet-from-slack-thread-replies-with-ai.gif)
+
 **Based on:** a Zap Nicole Replogle built at Zapier
 
 ## Install

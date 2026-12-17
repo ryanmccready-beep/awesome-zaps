@@ -4,6 +4,8 @@ When a design request arrives by email, a Trello card is created on your intake 
 
 **Apps:** Email by Zapier, Trello
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then an emailed design request becomes a Trello card with its due date and budget](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/create-design-request-cards-from-inbound-email-requests.gif)
+
 **Based on:** [Create design request cards from inbound email requests](https://zapier.com/automations/design/design-project-management/design-request-intake/create-design-request-cards-from-inbound-email-requests) on zapier.com
 
 ## Install

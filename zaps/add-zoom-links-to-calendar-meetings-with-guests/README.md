@@ -4,6 +4,8 @@ When you create or change a meeting with guests on Google Calendar, this Zap cre
 
 **Apps:** Google Calendar, Zoom
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then a Google Calendar meeting with guests gets a Zoom link added](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/add-zoom-links-to-calendar-meetings-with-guests.gif)
+
 ## Install
 
 This folder is a Zap template. Paste this into your AI agent:

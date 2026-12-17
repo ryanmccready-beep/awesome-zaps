@@ -4,6 +4,8 @@ The day before your team's office hours or working session, a bot posts in your 
 
 **Apps:** Google Calendar, Slack, AI by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then the day before a team session, the replies to a Slack reminder turn into suggested topics](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/suggest-topics-before-a-team-session-in-slack-with-ai.gif)
+
 ## Install
 
 This folder is a Zap template. Paste this into your AI agent:

@@ -4,6 +4,8 @@ Each new Google review gets a personalized public reply, written by ChatGPT for 
 
 **Apps:** Google Business Profile, ChatGPT
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then each new Google review gets a reply that opens with the reviewer's first name](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/generate-google-business-profile-review-replies-with-chatgpt.gif)
+
 **Based on:** [Generate and post personalized replies to new Google Business Profile reviews with ChatGPT](https://zapier.com/templates/details/bed3d2e81190a23d9791121fcb5a74795e7027f3cb238dbc1bd7c5b3d27b617b) on zapier.com
 
 ## Install

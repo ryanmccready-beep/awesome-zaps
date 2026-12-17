@@ -4,6 +4,8 @@ Each new customer feedback item in your Notion database is tagged with the theme
 
 **Apps:** Notion, ChatGPT (OpenAI)
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then each new feedback entry in Notion gets up to three theme tags](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/tag-customer-feedback-themes-in-notion-with-chatgpt.gif)
+
 **Based on:** [Categorize customer feedback in Notion with theme tags using ChatGPT](https://zapier.com/templates/details/6e6d3c840f4c87cc4b776d6d32b675c247849562b595d24ad4adb96ba0eaa23f) on zapier.com
 
 ## Install

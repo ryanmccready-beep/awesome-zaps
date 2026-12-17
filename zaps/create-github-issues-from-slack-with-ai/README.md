@@ -4,6 +4,8 @@ When a teammate pushes a Slack message to the Zapier bot, an AI-drafted GitHub i
 
 **Apps:** Slack, GitHub, AI by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then a request pushed from Slack becomes a GitHub issue, and the Slack thread gets its link](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/create-github-issues-from-slack-with-ai.gif)
+
 **Based on:** [Create GitHub issues from Slack instantly](https://zapier.com/templates/details/automate-github-issues-from-slack) on zapier.com
 
 ## Install

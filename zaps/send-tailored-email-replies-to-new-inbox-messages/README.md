@@ -4,6 +4,8 @@ When a new email lands in your Outlook inbox, the sender gets a quick, tailored 
 
 **Apps:** Microsoft Outlook, AI by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then a new email gets a short reply from Outlook five minutes later](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/send-tailored-email-replies-to-new-inbox-messages.gif)
+
 **Based on:** [Send tailored email replies to new inbox messages](https://zapier.com/automations/customer-service-success/self-service-support/automated-response-management/send-tailored-email-replies-to-new-inbox-messages) on zapier.com
 
 ## Install

@@ -4,6 +4,8 @@ Each month, a dated investor update is created from your template, a drafting ta
 
 **Apps:** Schedule by Zapier, Google Docs, ClickUp, Email by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then on the first of the month a Google Doc for the update is made and a ClickUp task assigns the draft](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/create-monthly-investor-update-and-assign-drafting-task.gif)
+
 **Based on:** [Create monthly investor update and assign drafting task](https://zapier.com/automations/executives/investor-board-reporting/investor-update-distribution/create-monthly-investor-update-and-assign-drafting-task) on zapier.com
 
 ## Install

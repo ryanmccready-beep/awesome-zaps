@@ -4,6 +4,8 @@ When someone types "socialbot" in a public Slack thread, AI by Zapier drafts a s
 
 **Apps:** Slack, AI by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then mentioning socialbot in a Slack thread gets a drafted social post as a reply](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/draft-social-posts-from-slack-threads-with-ai.gif)
+
 ## Install
 
 This folder is a Zap template. Paste this into your AI agent:

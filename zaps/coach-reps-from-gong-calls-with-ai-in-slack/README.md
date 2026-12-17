@@ -4,6 +4,8 @@ Every new Gong call longer than ten minutes gets scored and coached by AI, with 
 
 **Apps:** Gong, Slack, Zapier Tables, AI by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then the rep gets a Slack DM with the Gong call's score and coaching notes](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/coach-reps-from-gong-calls-with-ai-in-slack.gif)
+
 **Based on:** [Gong call coach: AI-powered sales and success coaching](https://zapier.com/templates/details/call-coach-ai-sales-success-coaching) on zapier.com
 
 ## Install

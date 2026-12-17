@@ -4,6 +4,8 @@ Each new lead in a Zapier Tables table gets a score, a grade, and company detail
 
 **Apps:** Zapier Tables, Lead Score by Zapier, Formatter by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then each new lead in Zapier Tables gets a score, grade and segment](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/score-leads-in-zapier-tables-with-company-data.gif)
+
 **Based on:** [Lead Scoring Template](https://zapier.com/templates/details/lead-scoring) on zapier.com
 
 ## Install

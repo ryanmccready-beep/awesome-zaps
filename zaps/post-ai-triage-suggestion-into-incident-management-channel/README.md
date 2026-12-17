@@ -4,6 +4,8 @@ When a new message lands in an incident channel, AI by Zapier suggests the ownin
 
 **Apps:** AI by Zapier, Microsoft Teams
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then an incident posted in Microsoft Teams gets a threaded reply suggesting the team that owns it](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/post-ai-triage-suggestion-into-incident-management-channel.gif)
+
 **Based on:** [Post AI triage suggestion into incident management channel](https://zapier.com/automations/it/incident-response/incident-triage/post-ai-triage-suggestion-into-incident-management-channel) on zapier.com
 
 ## Install

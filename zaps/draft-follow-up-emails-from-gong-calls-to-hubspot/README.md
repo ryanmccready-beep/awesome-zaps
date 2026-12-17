@@ -4,6 +4,8 @@ Every Gong call gets a personalized follow-up email draft, a HubSpot task to sen
 
 **Apps:** Gong, HubSpot, Slack, AI by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then a finished Gong call turns into a HubSpot follow-up task and a Slack DM with the draft email](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/draft-follow-up-emails-from-gong-calls-to-hubspot.gif)
+
 **Based on:** [Smart follow-up emails: From Gong calls to AI followup drafts](https://zapier.com/templates/details/automate-sales-follow-up-emails-gong-hubspot) on zapier.com
 
 ## Install

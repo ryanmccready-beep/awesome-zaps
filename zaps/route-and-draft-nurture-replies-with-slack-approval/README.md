@@ -4,6 +4,8 @@ Every reply to your nurture emails gets routed and drafted by AI with the thread
 
 **Apps:** Gmail, Salesforce, AI by Zapier, Slack
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then a reply to a nurture email gets a drafted answer posted in Slack for approval before it sends](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/route-and-draft-nurture-replies-with-slack-approval.gif)
+
 **Based on:** [How a GTM engineer at Proof runs inbound sales replies without opening the Zapier editor](https://zapier.com/blog/proof-next-gen-zaps/) on zapier.com
 
 ## Install

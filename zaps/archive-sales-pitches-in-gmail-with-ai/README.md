@@ -4,6 +4,8 @@ Every hour, AI by Zapier finds the cold sales and vendor pitches in your Gmail i
 
 **Apps:** Gmail, Slack, AI by Zapier, Schedule by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then sales pitches get archived out of Gmail and a Slack DM lists them that afternoon](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/archive-sales-pitches-in-gmail-with-ai.gif)
+
 **Based on:** a Zap Maranda Borchert built at Zapier
 
 ## Install

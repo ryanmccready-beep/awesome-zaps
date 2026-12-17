@@ -4,6 +4,8 @@ When someone books a call through Calendly, they are added to your Pipedrive as 
 
 **Apps:** Calendly, Pipedrive
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then a Calendly booking adds the person and a new deal to Pipedrive's Lead In stage](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/create-crm-lead-and-open-deal-from-booking.gif)
+
 **Based on:** [Create CRM lead and open deal from booking](https://zapier.com/automations/sales/crm-management/contact-management/create-crm-lead-and-open-deal-from-booking) on zapier.com
 
 ## Install

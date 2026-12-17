@@ -4,6 +4,8 @@ Someone on your team fills in a short Typeform request, and Synthesia's Syren ma
 
 **Apps:** Typeform, MCP Client by Zapier (with Synthesia's MCP server), Slack, Google Sheets
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then a Typeform request becomes a Synthesia video and the requester gets its link in a Slack DM](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/create-personalized-synthesia-videos-from-typeform-requests.gif)
+
 **Based on:** a Zap Mayhul Bhuva built at Synthesia
 
 ## Install

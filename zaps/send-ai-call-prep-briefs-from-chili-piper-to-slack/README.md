@@ -4,6 +4,8 @@ Every meeting booked through Chili Piper gets an AI prep brief from HubSpot and 
 
 **Apps:** Chili Piper, HubSpot, Clearbit, ChatGPT, Zapier Tables, Slack
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then the day before a booked call, the rep gets a prep brief in Slack](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/send-ai-call-prep-briefs-from-chili-piper-to-slack.gif)
+
 **Based on:** [Automatic call prep](https://zapier.com/templates/details/call-prep-guide) on zapier.com
 
 ## Install

@@ -4,6 +4,8 @@ Every new inbox email gets a draft reply in your own tone, with meeting times fr
 
 **Apps:** Gmail, Google Calendar, AI by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then a reply draft in your voice waits under the new email in Gmail](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/create-automated-email-reply-drafts-in-gmail.gif)
+
 **Based on:** [Automated Email Reply Drafts Agent](https://zapier.com/templates/details/automated-email-reply-drafts-agent-76a3e6) on zapier.com
 
 ## Install

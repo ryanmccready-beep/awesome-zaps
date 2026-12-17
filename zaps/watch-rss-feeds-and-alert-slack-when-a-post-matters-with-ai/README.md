@@ -4,6 +4,8 @@ Pick the feeds you follow and say in plain words what's worth an alert. AI by Za
 
 **Apps:** RSS by Zapier, Slack, AI by Zapier
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then it skips one AI lab post and sends a Slack alert for the one that matters](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/watch-rss-feeds-and-alert-slack-when-a-post-matters-with-ai.gif)
+
 **Based on:** a Zap Deb Tennen built at Zapier
 
 ## Install

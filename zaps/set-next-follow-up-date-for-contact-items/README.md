@@ -4,6 +4,8 @@ When you update a contact's date in monday.com, the next follow-up date is set f
 
 **Apps:** monday.com
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then updating Last contacted in monday.com sets the next follow-up date, moving a weekend date to Monday](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/set-next-follow-up-date-for-contact-items.gif)
+
 **Based on:** [Set next follow-up date for contact items](https://zapier.com/automations/personal-productivity/personal-crm/contact-follow-up-reminders/set-next-follow-up-date-for-contact-items) on zapier.com
 
 ## Install

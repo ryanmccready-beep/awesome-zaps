@@ -4,6 +4,8 @@ When a membership invoice is paid in Stripe, a matching opportunity appears in S
 
 **Apps:** Stripe, Salesforce
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then a paid Stripe invoice shows up as a Salesforce opportunity with its amount and plan](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/add-opportunities-from-membership-invoices-to-sales-team.gif)
+
 **Based on:** [Add opportunities from membership invoices to sales team](https://zapier.com/automations/sales/pipeline-management/deal-tracking/add-opportunities-from-membership-invoices-to-sales-team) on zapier.com
 
 ## Install

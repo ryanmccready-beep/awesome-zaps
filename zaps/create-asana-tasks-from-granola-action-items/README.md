@@ -4,6 +4,8 @@ Each new Granola meeting note is read by AI, and every action item in it becomes
 
 **Apps:** Granola, AI by Zapier, Asana
 
+![Demo: Claude builds this Zap from a prompt and this template's link, then each action item from a Granola meeting becomes an Asana task with a due date](https://gist.githubusercontent.com/ryanmccready-beep/d33609b8e6ac0f3010bb335d6e037852/raw/47602efcd83e3605cf32007958acf4fc25f339a2/create-asana-tasks-from-granola-action-items.gif)
+
 **Based on:** [Track your action items from Granola notes by creating Asana tasks](https://zapier.com/templates/details/turn-granola-notes-into-tasks) on zapier.com
 
 ## Install
