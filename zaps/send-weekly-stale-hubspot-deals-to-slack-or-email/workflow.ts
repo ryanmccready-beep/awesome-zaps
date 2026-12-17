@@ -114,7 +114,7 @@ const workflow = defineDurable(
           actionType: "search",
           actionKey: "get_owner_by_id",
           connection: "hubspot",
-          inputs: { id: ownerId },
+          inputs: { owner_id: ownerId },
         }),
       );
       const ownerRow = (ownerResult.data[0] ?? {}) as z.infer<
