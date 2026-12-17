@@ -19,7 +19,7 @@ The Zap's code lives at https://github.com/zapier/awesome-zaps/tree/main/zaps/sh
 
 1. **Trigger:** a new video is uploaded to your YouTube channel in `triggers/video-channel.ts` (`youtube`, `video_channel`).
 2. For **each channel** in `BUFFER_CHANNELS` (`config.ts`), **AI by Zapier** reads the video's title, description and link (up to `MAX_DESCRIPTION_CHARS` of the description) and writes one post suited to that channel's label (for example LinkedIn or X).
-3. **Buffer** adds each post to that channel's queue with **Add to Queue**, with the video link in the attachment field.
+3. **Buffer** adds each post to that channel's queue with **Add to Queue**, with the video link at the end of the post text.
 
 ## Ask the user
 
