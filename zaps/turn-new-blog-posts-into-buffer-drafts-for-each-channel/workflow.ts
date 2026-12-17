@@ -22,6 +22,10 @@ function channelInstructions(label: string): string {
 Match length and style typical for ${label}. Examples (not rules): a short line with the link fits many short-form networks; a few sentences fit longer-form ones. Do not invent facts beyond the summary. Include the link once in the post text.`;
 }
 
+// Buffer has no link field; the link rides in the post text.
+const withLink = (post: string, link: string): string =>
+  link && !post.includes(link) ? `${post}\n\n${link}` : post;
+
 // The new item as the RSS trigger delivers it. Feeds differ in which text field they fill.
 const InputSchema = z
   .object({
@@ -102,8 +106,8 @@ const workflow = defineDurable(
               organizationId: BUFFER_ORGANIZATION_ID,
               channelId: channel.channelId,
               method: "draft",
-              text: post,
-              attachment: link,
+              text: withLink(post, link),
+              attachment: "no",
             },
           }),
       );
