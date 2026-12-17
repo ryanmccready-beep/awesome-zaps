@@ -19,7 +19,7 @@ The Zap's code lives at https://github.com/zapier/awesome-zaps/tree/main/zaps/tu
 
 1. **Trigger:** a new item appears in the blog RSS feed in `triggers/new-feed-item.ts` (`rss`, `new_feed`, one feed URL).
 2. For **each channel** in `BUFFER_CHANNELS` (`config.ts`), **AI by Zapier** reads the item's title, link and text (up to `MAX_ITEM_CHARS`) and writes one post suited to that channel's label (for example LinkedIn or X).
-3. **Buffer** saves each post with **Save as Draft** on that channel, with the article link in the attachment field.
+3. **Buffer** saves each post with **Save as Draft** on that channel, with the article link at the end of the post text.
 
 ## Ask the user
 
