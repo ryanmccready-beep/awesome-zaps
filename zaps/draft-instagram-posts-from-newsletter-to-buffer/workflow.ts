@@ -84,7 +84,6 @@ const workflow = defineDurable(
         appKey: "ai",
         actionType: "write",
         actionKey: "get_completion",
-        connection: "ai",
         inputs: {
           model_id: AI_MODEL_ID,
           authentication_id: AI_AUTHENTICATION_ID,
