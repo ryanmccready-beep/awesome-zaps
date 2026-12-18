@@ -4,13 +4,13 @@ import { z } from "zod";
 
 import {
   APPROVED_VALUE,
-  ATTACHMENT_HEADER,
+  ATTACHMENT_COLUMN,
   BUFFER_ORGANIZATION_ID,
-  CHANNEL_HEADER,
-  POST_TEXT_HEADER,
-  SCHEDULED_AT_HEADER,
-  STATUS_HEADER,
-  TAGS_HEADER,
+  CHANNEL_COLUMN,
+  POST_TEXT_COLUMN,
+  SCHEDULED_AT_COLUMN,
+  STATUS_COLUMN,
+  TAGS_COLUMN,
 } from "./config.ts";
 
 const sdk = createZapierSdk();
@@ -22,7 +22,11 @@ const CHANNEL_IDS: Record<string, string> = {
 
 const InputSchema = z.object({}).loose();
 
-function cell(input: Record<string, unknown>, key: string): string {
+// The Sheets trigger sends each cell under its column key (COL$A, COL$B, ...), not under its header.
+function cell(input: Record<string, unknown>, column: string): string {
+  const key = /^[A-Z]{1,3}$/i.test(column)
+    ? `COL$${column.toUpperCase()}`
+    : column;
   return String(input[key] ?? "").trim();
 }
 
@@ -33,8 +37,8 @@ function scheduledAtIso(raw: string): string | null {
   return new Date(ms).toISOString();
 }
 
-function tagList(raw: string, header: string): string[] {
-  if (header.startsWith("REPLACE_") || !raw) return [];
+function tagList(raw: string, column: string): string[] {
+  if (column.startsWith("REPLACE_") || !raw) return [];
   return raw
     .split(",")
     .map((tag) => tag.trim())
@@ -50,7 +54,7 @@ const workflow = defineDurable(
     const values = input as Record<string, unknown>;
     const rowKey = String(values.row ?? values.id ?? "row");
 
-    const status = cell(values, STATUS_HEADER);
+    const status = cell(values, STATUS_COLUMN);
     if (status !== APPROVED_VALUE) {
       return {
         skipped: true,
@@ -60,12 +64,12 @@ const workflow = defineDurable(
       };
     }
 
-    const text = cell(values, POST_TEXT_HEADER);
+    const text = cell(values, POST_TEXT_COLUMN);
     if (!text) {
       return { skipped: true, reason: "no-post-text", row: rowKey };
     }
 
-    const scheduledAt = scheduledAtIso(cell(values, SCHEDULED_AT_HEADER));
+    const scheduledAt = scheduledAtIso(cell(values, SCHEDULED_AT_COLUMN));
     if (!scheduledAt) {
       return { skipped: true, reason: "bad-scheduled-time", row: rowKey };
     }
@@ -73,7 +77,7 @@ const workflow = defineDurable(
       return { skipped: true, reason: "scheduled-time-past", row: rowKey };
     }
 
-    const channelLabel = cell(values, CHANNEL_HEADER);
+    const channelLabel = cell(values, CHANNEL_COLUMN);
     const channelId = CHANNEL_IDS[channelLabel];
     if (!channelId || channelId.startsWith("REPLACE_")) {
       return {
@@ -84,10 +88,10 @@ const workflow = defineDurable(
       };
     }
 
-    const imageUrl = ATTACHMENT_HEADER.startsWith("REPLACE_")
+    const imageUrl = ATTACHMENT_COLUMN.startsWith("REPLACE_")
       ? ""
-      : cell(values, ATTACHMENT_HEADER);
-    const tags = tagList(cell(values, TAGS_HEADER), TAGS_HEADER);
+      : cell(values, ATTACHMENT_COLUMN);
+    const tags = tagList(cell(values, TAGS_COLUMN), TAGS_COLUMN);
 
     const queued = await ctx.step(
       `add-scheduled-post-to-buffer-${rowKey}`,

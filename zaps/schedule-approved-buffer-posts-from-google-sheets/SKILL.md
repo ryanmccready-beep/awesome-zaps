@@ -27,23 +27,23 @@ The Zap does not edit the spreadsheet.
 
 Each `REPLACE_…` value is set per person. Resolve names to IDs with the user's own connections; don't ask them to paste an ID you can look up.
 
-| Setting                          | Where                                                                                               | What goes there                                                       |
-| -------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `REPLACE_SPREADSHEET_ID`         | `triggers/updated-row-notify-hook.ts`, `spreadsheet`                                                | The content calendar spreadsheet                                      |
-| `REPLACE_WORKSHEET_ID`           | `triggers/updated-row-notify-hook.ts`, `worksheet`                                                  | The tab that holds the calendar rows                                  |
-| `REPLACE_STATUS_HEADER`          | `config.ts`, `STATUS_HEADER`; same string in `triggers/updated-row-notify-hook.ts`, `dedupe_column` | The column header that holds approval status                          |
-| `REPLACE_POST_TEXT_HEADER`       | `config.ts`, `POST_TEXT_HEADER`                                                                     | The column header with the post copy                                  |
-| `REPLACE_SCHEDULED_AT_HEADER`    | `config.ts`, `SCHEDULED_AT_HEADER`                                                                  | The column header with the publish date and time                      |
-| `REPLACE_CHANNEL_HEADER`         | `config.ts`, `CHANNEL_HEADER`                                                                       | The column header that names which Buffer channel the row targets     |
-| `REPLACE_BUFFER_ORGANIZATION_ID` | `config.ts`, `BUFFER_ORGANIZATION_ID`                                                               | Their Buffer organization                                             |
-| `REPLACE_CHANNEL_LABEL`          | `workflow.ts`, `CHANNEL_IDS` key                                                                    | One label that appears in the channel column (for example `LinkedIn`) |
-| `REPLACE_BUFFER_CHANNEL_ID`      | `workflow.ts`, `CHANNEL_IDS` value                                                                  | The Buffer `channelId` for that label                                 |
+| Setting                          | Where                                                                                            | What goes there                                                               |
+| -------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| `REPLACE_SPREADSHEET_ID`         | `triggers/updated-row-notify-hook.ts`, `spreadsheet`                                             | The content calendar spreadsheet                                              |
+| `REPLACE_WORKSHEET_ID`           | `triggers/updated-row-notify-hook.ts`, `worksheet`                                               | The tab that holds the calendar rows                                          |
+| `REPLACE_STATUS_COLUMN`          | `config.ts`, `STATUS_COLUMN`; same key in `triggers/updated-row-notify-hook.ts`, `dedupe_column` | The column key (`COL$A` style) for approval status                            |
+| `REPLACE_POST_TEXT_COLUMN`       | `config.ts`, `POST_TEXT_COLUMN`                                                                  | The column key for the post copy                                              |
+| `REPLACE_SCHEDULED_AT_COLUMN`    | `config.ts`, `SCHEDULED_AT_COLUMN`                                                               | The column key for the publish date and time                                  |
+| `REPLACE_CHANNEL_COLUMN`         | `config.ts`, `CHANNEL_COLUMN`                                                                    | The column key for the column that names which Buffer channel the row targets |
+| `REPLACE_BUFFER_ORGANIZATION_ID` | `config.ts`, `BUFFER_ORGANIZATION_ID`                                                            | Their Buffer organization                                                     |
+| `REPLACE_CHANNEL_LABEL`          | `workflow.ts`, `CHANNEL_IDS` key                                                                 | One label that appears in the channel column (for example `LinkedIn`)         |
+| `REPLACE_BUFFER_CHANNEL_ID`      | `workflow.ts`, `CHANNEL_IDS` value                                                               | The Buffer `channelId` for that label                                         |
 
-Optional columns: set `REPLACE_ATTACHMENT_HEADER` and `REPLACE_TAGS_HEADER` in `config.ts` only when the sheet has those columns; leave the `REPLACE_` placeholders when unused.
+Optional columns: set `REPLACE_ATTACHMENT_COLUMN` and `REPLACE_TAGS_COLUMN` in `config.ts` only when the sheet has those columns; leave the `REPLACE_` placeholders when unused.
 
 Also review with the user: `APPROVED_VALUE` in `config.ts` (default `Approved`), and each `CHANNEL_IDS` entry for every channel label they use.
 
-Before the first test, read the sheet's header row with their Google Sheets connection and set every header constant in `config.ts` to match exactly.
+The trigger sends each cell under its column key (`COL$A`, `COL$B`, ...), not its header. To find each column key, list the trigger's `dedupe_column` choices with their Google Sheets connection on their spreadsheet and worksheet. Each choice's `label` is a header and its `key` is the column.
 
 ## Build it
 
@@ -56,7 +56,7 @@ Build with Zapier MCP. If the user wants the Zap kept in their project, copy thi
 
 ## Test it
 
-Use a private draft test sheet the user creates for this test. Run draft test runs with the sample rows below after `CHANNEL_IDS`, headers and IDs are filled in.
+Use a private draft test sheet the user creates for this test. Run draft test runs with the sample rows below after `CHANNEL_IDS`, column keys and IDs are filled in. Better still, sample the trigger on the test sheet and use those rows as they come back.
 
 Approved row (should schedule one post in Buffer for the given time):
 
@@ -64,15 +64,15 @@ Approved row (should schedule one post in Buffer for the given time):
 {
   "id": 2,
   "row": 2,
-  "Status": "Approved",
-  "Post": "Example post copy for an install test.",
-  "Publish time": "2030-06-15T14:00:00",
-  "Channel": "Example Channel",
+  "COL$A": "Approved",
+  "COL$B": "Example post copy for an install test.",
+  "COL$C": "2030-06-15T14:00:00",
+  "COL$D": "Example Channel",
   "_content_hash": "example-approved-row"
 }
 ```
 
-Replace the example header keys (`Status`, `Post`, `Publish time`, `Channel`) with the user's real headers once `config.ts` is set. `Channel` must match a key in `CHANNEL_IDS`.
+These rows assume status in column A, post copy in B, publish time in C and channel in D. Move each value to the user's column keys once `config.ts` is set. The channel value must match a key in `CHANNEL_IDS`.
 
 Draft status (should send nothing; run output reads `skipped: true, reason: status-not-approved`):
 
@@ -80,10 +80,10 @@ Draft status (should send nothing; run output reads `skipped: true, reason: stat
 {
   "id": 3,
   "row": 3,
-  "Status": "Draft",
-  "Post": "Should not publish.",
-  "Publish time": "2030-06-16T14:00:00",
-  "Channel": "Example Channel",
+  "COL$A": "Draft",
+  "COL$B": "Should not publish.",
+  "COL$C": "2030-06-16T14:00:00",
+  "COL$D": "Example Channel",
   "_content_hash": "example-draft-row"
 }
 ```
@@ -92,5 +92,5 @@ Confirm the first run creates a scheduled Buffer post with the sample text and t
 
 ## Notes
 
-- **Make it yours:** add `ATTACHMENT_HEADER` when rows include image URLs, map more `CHANNEL_IDS` entries for each network, or change `APPROVED_VALUE` to match the team's wording.
+- **Make it yours:** set `ATTACHMENT_COLUMN` when rows include image URLs, map more `CHANNEL_IDS` entries for each network, or change `APPROVED_VALUE` to match the team's wording.
 - **Too long for a channel:** this template does not check character limits. A follow-up Zap can flag rows whose post text exceeds each channel's limit.

@@ -10,10 +10,10 @@ Build me this Zap, read how here: https://github.com/zapier/awesome-zaps/tree/ma
 
 ## Files
 
-| File                                  | Role                                                                 |
-| ------------------------------------- | -------------------------------------------------------------------- |
-| `workflow.ts`                         | Approves rows in code, maps channels, calls Buffer Schedule Post     |
-| `config.ts`                           | Sheet header names, approved status label and Buffer organization ID |
-| `triggers/updated-row-notify-hook.ts` | Watches the calendar spreadsheet and status column                   |
-| `connections/google-sheets.ts`        | Calendar spreadsheet account                                         |
-| `connections/buffer.ts`               | Publishing account                                                   |
+| File                                  | Role                                                                |
+| ------------------------------------- | ------------------------------------------------------------------- |
+| `workflow.ts`                         | Approves rows in code, maps channels, calls Buffer Schedule Post    |
+| `config.ts`                           | Sheet column keys, approved status label and Buffer organization ID |
+| `triggers/updated-row-notify-hook.ts` | Watches the calendar spreadsheet and status column                  |
+| `connections/google-sheets.ts`        | Calendar spreadsheet account                                        |
+| `connections/buffer.ts`               | Publishing account                                                  |
