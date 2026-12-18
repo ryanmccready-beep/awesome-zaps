@@ -1,4 +1,4 @@
-// HubSpot deal rows from a Find Deal search. Property names match the portal's CRM schema.
+// HubSpot deal rows from the CRM search API, flattened to their properties. Property names match the portal's CRM schema.
 export type DealRow = Record<string, string | undefined> & {
   hs_object_id?: string;
   dealname?: string;
@@ -40,12 +40,6 @@ export function isStaleDeal(
     return true;
   }
   return activityMs < cutoffMs;
-}
-
-export function dealRows(data: unknown[]): DealRow[] {
-  return data.filter(
-    (row): row is DealRow => typeof row === "object" && row !== null,
-  );
 }
 
 export function groupDealsByOwner(deals: DealRow[]): Map<string, DealRow[]> {

@@ -18,7 +18,7 @@ The Zap's code lives at https://github.com/zapier/awesome-zaps/tree/main/zaps/se
 ## What it does
 
 1. **Trigger:** every week on the day and time set in `triggers/every-week.ts` (`schedule`, `everyWeek`).
-2. **HubSpot** searches open deals (`hs_is_closed` is `false`) and returns deal name, stage, owner, amount and the activity property you set.
+2. **HubSpot's search API**, called through the user's HubSpot connection, lists open deals (`hs_is_closed` is `false`) whose activity property is older than 14 days or empty, oldest first, with deal name, stage, owner and amount. HubSpot's Find Deal action returns a single deal, so the template doesn't use it.
 3. The workflow keeps deals whose last activity is older than 14 days (or have no activity date), drops closed-won and closed-lost stages, and caps the list at 100 deals per run for rate limits.
 4. For each deal owner on the list, **HubSpot** looks up the owner's name.
 5. The workflow builds one message with deals grouped under each owner (and an Unassigned section when needed).
@@ -42,7 +42,7 @@ Before installing, confirm:
 
 - Which HubSpot connection to use, and whether a sandbox or test portal is available for the first run.
 - That `hs_is_closed` filters open deals in their portal. If not, agree on a different search filter before the first test run.
-- Sample the **HubSpot** Find Deal (`deal_crmSearch`) action on their connection and confirm `first_search_property_name`, `first_search_property_value`, and `properties_to_retrieve` match `workflow.ts`.
+- That their activity property is a date property the search API can filter with `LT` and `NOT_HAS_PROPERTY`: look it up in their HubSpot deal properties.
 
 ## Build it
 
@@ -51,7 +51,7 @@ Build with Zapier MCP. If the user wants the Zap kept in their project, copy thi
 1. **Accounts:** bind `hubspot` to the HubSpot connection for the portal to scan. Bind `slack` when `NOTIFICATION_TARGET` is `slack`, or `gmail` when it is `email` (you can bind both during setup). Schedule by Zapier needs no connection.
 2. **Source:** publish `workflow.ts`, `lib/stale-deals.ts`, and `config.ts`, with each `REPLACE_…` replaced by the user's answer. `triggers/every-week.ts` and `connections/` are settings, not code: set the workflow's trigger and connection bindings from them. The trigger file names apps by slug; for the trigger's `selected_api`, call `search_triggers` with that slug, find the row whose `key` is the trigger's `event`, and use `<app_key>@<app_version>` from it.
 3. **Build guide:** load Zapier's build guide with `get_zapier_skill("zapier:build-workflows")` and follow it to create, test and publish the workflow.
-4. **Fields:** inspect HubSpot Find Deal (`deal_crmSearch`), Get Owner by ID (`get_owner_by_id`), Slack Send Channel Message (`channel_message`), and Gmail Send Email (`message`) with the user's connections before the first test run, and fix any key in `workflow.ts` that doesn't match.
+4. **Fields:** inspect HubSpot Get Owner by ID (`get_owner_by_id`), Slack Send Channel Message (`channel_message`), and Gmail Send Email (`message`) with the user's connections before the first test run, and fix any key in `workflow.ts` that doesn't match.
 
 ## Test it
 
@@ -70,6 +70,5 @@ If run-status tools aren't available, read the message in Slack or Gmail directl
 ## Notes
 
 - This is a **list**, not per-deal tasks. To create a HubSpot task for each stale deal, add a loop after the report step.
-- Large portals may return more than one page of open deals. This template reads one Find Deal page per run; raise `MAX_DEALS_PER_RUN` or add paginated search steps with `ctx.wait` between pages if the install test shows missed deals.
-- `retryDelaySeconds` on the HubSpot search step waits one minute before retrying on rate limits, matching live scheduled deal scans.
+- The search pages 100 deals at a time and stops at `MAX_DEALS_PER_RUN` (100), oldest activity first, so the list shows the deals that have gone quiet longest. When more match, the report says it was capped. Raise the cap for big portals; each extra page is one more search call against HubSpot's rate limit.
 - Keep real portal IDs, channel IDs and email addresses out of any copy you commit.

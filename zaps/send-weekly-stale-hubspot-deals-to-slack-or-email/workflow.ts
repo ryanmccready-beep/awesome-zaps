@@ -10,7 +10,6 @@ import {
   SLACK_CHANNEL,
 } from "./config.ts";
 import {
-  dealRows,
   formatReport,
   groupDealsByOwner,
   isClosedDeal,
@@ -25,7 +24,62 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const STALE_DAYS = 14;
 // HubSpot rate limits bite large portals; cap how many deals one run loads (shape card, live Zaps Dec 2026).
 const MAX_DEALS_PER_RUN = 100;
-const HUBSPOT_SEARCH_RETRY_DELAY_SECONDS = 60;
+// Find Deal returns one deal, so the list comes from HubSpot's search API, which pages 100 rows at a time.
+const DEAL_SEARCH_URL = "https://api.hubapi.com/crm/v3/objects/deals/search";
+const SEARCH_PAGE_SIZE = 100;
+
+const SearchPageSchema = z
+  .object({
+    total: z.number().optional(),
+    results: z.array(
+      z
+        .object({
+          id: z.string(),
+          properties: z
+            .record(z.string(), z.string().nullable())
+            .optional()
+            .default({}),
+        })
+        .loose(),
+    ),
+    paging: z
+      .object({ next: z.object({ after: z.string() }).optional() })
+      .optional(),
+  })
+  .loose();
+
+// Open deals whose last activity is before the cutoff, plus open deals with no activity on file.
+function staleDealFilterGroups(cutoffMs: number) {
+  const open = { propertyName: "hs_is_closed", operator: "EQ", value: "false" };
+  return [
+    {
+      filters: [
+        open,
+        {
+          propertyName: ACTIVITY_PROPERTY,
+          operator: "LT",
+          value: String(cutoffMs),
+        },
+      ],
+    },
+    {
+      filters: [
+        open,
+        { propertyName: ACTIVITY_PROPERTY, operator: "NOT_HAS_PROPERTY" },
+      ],
+    },
+  ];
+}
+
+function dealRow(
+  result: z.infer<typeof SearchPageSchema>["results"][number],
+): DealRow {
+  const row: DealRow = { hs_object_id: result.id };
+  for (const [key, val] of Object.entries(result.properties)) {
+    if (val != null) row[key] = val;
+  }
+  return row;
+}
 
 // Properties returned on each deal row. The activity property name comes from config.
 const DEAL_PROPERTIES = [
@@ -68,36 +122,53 @@ const workflow = defineDurable(
 
     const cutoffMs = Date.now() - STALE_DAYS * DAY_MS;
 
-    const search = await ctx.step("find-open-deals", async () =>
-      sdk.runAction({
-        appKey: "hubspot",
-        actionType: "search",
-        actionKey: "deal_crmSearch",
-        connection: "hubspot",
-        retryDelaySeconds: HUBSPOT_SEARCH_RETRY_DELAY_SECONDS,
-        inputs: {
-          properties_to_retrieve: [...DEAL_PROPERTIES, ACTIVITY_PROPERTY],
-          first_search_property_name: "hs_is_closed",
-          first_search_property_value: "false",
-        },
-      }),
-    );
-
     const collected: DealRow[] = [];
-    let capped = false;
+    let total = 0;
+    let after: string | undefined;
+    let page = 0;
 
-    for (const deal of dealRows(search.data)) {
-      if (collected.length >= MAX_DEALS_PER_RUN) {
-        capped = true;
-        break;
+    do {
+      const cursor = after;
+      const result = await ctx.step(
+        `find-stale-deals-page-${page}`,
+        async () => {
+          const response = await sdk.fetch(DEAL_SEARCH_URL, {
+            connection: "hubspot",
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              filterGroups: staleDealFilterGroups(cutoffMs),
+              properties: [...DEAL_PROPERTIES, ACTIVITY_PROPERTY],
+              sorts: [
+                { propertyName: ACTIVITY_PROPERTY, direction: "ASCENDING" },
+              ],
+              limit: SEARCH_PAGE_SIZE,
+              ...(cursor ? { after: cursor } : {}),
+            }),
+          });
+          if (!response.ok) {
+            throw new Error(`HubSpot deal search returned ${response.status}`);
+          }
+          return SearchPageSchema.parse(await response.json());
+        },
+      );
+      total = result.total ?? total;
+      for (const deal of result.results.map(dealRow)) {
+        if (collected.length >= MAX_DEALS_PER_RUN) {
+          break;
+        }
+        if (
+          !isClosedDeal(deal) &&
+          isStaleDeal(deal, ACTIVITY_PROPERTY, cutoffMs)
+        ) {
+          collected.push(deal);
+        }
       }
-      if (isClosedDeal(deal)) {
-        continue;
-      }
-      if (isStaleDeal(deal, ACTIVITY_PROPERTY, cutoffMs)) {
-        collected.push(deal);
-      }
-    }
+      after = result.paging?.next?.after;
+      page += 1;
+    } while (after && collected.length < MAX_DEALS_PER_RUN);
+
+    const capped = total > collected.length;
 
     const dealsByOwner = groupDealsByOwner(collected);
     const ownerIds = [...dealsByOwner.keys()];
