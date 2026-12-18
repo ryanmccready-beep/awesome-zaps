@@ -109,9 +109,10 @@ function buildMessage(
   const answers = questions
     .map((q) => [q.title, answerText(input[q.id])] as const)
     .filter(([, answer]) => answer !== "")
-    .map(
-      ([title, answer]) => `*${escapeSlack(title)}*: ${escapeSlack(answer)}`,
-    );
+    .map(([title, answer]) => {
+      const label = /[?:]$/.test(title.trim()) ? title.trim() : `${title}:`;
+      return `*${escapeSlack(label)}* ${escapeSlack(answer)}`;
+    });
   const from = answerText(input.respondentEmail);
   const lines = [
     `*New response to ${escapeSlack(formTitle || "your form")}*`,
