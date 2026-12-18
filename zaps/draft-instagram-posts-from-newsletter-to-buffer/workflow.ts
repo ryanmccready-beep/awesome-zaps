@@ -33,10 +33,17 @@ const InputSchema = z
   })
   .loose();
 
+// AI by Zapier returns null, not an empty string, for an optional output it leaves blank.
 const PostSchema = z.object({
   caption: z.string(),
-  image_url: z.string().optional().default(""),
-  image_alttext: z.string().optional().default(""),
+  image_url: z
+    .string()
+    .nullish()
+    .transform((value) => value ?? ""),
+  image_alttext: z
+    .string()
+    .nullish()
+    .transform((value) => value ?? ""),
 });
 
 const PostsResultSchema = z.object({
