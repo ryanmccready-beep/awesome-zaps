@@ -11,7 +11,7 @@ export const POST_EXCERPT_FIELD = "REPLACE_POST_EXCERPT_FIELD"; // Usually `post
 export const POST_CATEGORY_FIELD = "REPLACE_POST_CATEGORY_FIELD"; // Usually `categories` or `taxonomies_category`. Holds one category or a list.
 export const POST_FEATURED_IMAGE_FIELD = "REPLACE_POST_FEATURED_IMAGE_FIELD"; // Usually `featured_image` or a similar URL field. Leave mapped even when many posts have no image.
 
-// Per WordPress category name, the Buffer channel IDs that should get the post. Add one entry per category; copy the object for each extra category and channel.
+// Per WordPress category (its name, slug or ID, whichever the sample post's category field carries), the Buffer channel IDs that should get the post. Add one entry per category; copy the object for each extra category and channel.
 export type CategoryRoute = {
   category: string;
   channelIds: string[];

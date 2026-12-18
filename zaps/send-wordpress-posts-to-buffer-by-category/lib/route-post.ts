@@ -20,13 +20,16 @@ export function categoryNames(
   const value = input[field];
   if (value == null) return [];
   if (Array.isArray(value)) {
+    // A category can arrive as a name, an ID or an object; keep every form so a route can match on any of them.
     return value
-      .map((entry) => {
-        if (typeof entry === "string") return entry.trim();
-        if (entry && typeof entry === "object" && "name" in entry) {
-          return String((entry as { name: unknown }).name).trim();
+      .flatMap((entry) => {
+        if (entry && typeof entry === "object") {
+          const term = entry as Record<string, unknown>;
+          return [term.name, term.slug, term.id, term.term_id]
+            .filter((part) => part != null)
+            .map((part) => String(part).trim());
         }
-        return String(entry).trim();
+        return [String(entry).trim()];
       })
       .filter(Boolean);
   }
