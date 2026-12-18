@@ -120,7 +120,11 @@ const workflow = defineDurable(
   async (ctx) => {
     InputSchema.parse({});
 
-    const cutoffMs = Date.now() - STALE_DAYS * DAY_MS;
+    // A durable workflow may only read the clock inside a step.
+    const cutoffMs = await ctx.step(
+      "stale-cutoff",
+      async () => Date.now() - STALE_DAYS * DAY_MS,
+    );
 
     const collected: DealRow[] = [];
     let total = 0;
@@ -194,17 +198,20 @@ const workflow = defineDurable(
       ownerLabels.set(ownerId, ownerLabel(ownerId, ownerRow));
     }
 
+    // formatReport formats dates, so it runs in a step too.
     const report =
       collected.length === 0
         ? `*Weekly stale HubSpot deals* (no activity in ${STALE_DAYS} days)\n\nNo open deals crossed the ${STALE_DAYS}-day activity threshold this week.`
-        : formatReport({
-            staleDays: STALE_DAYS,
-            portalId: HUBSPOT_PORTAL_ID,
-            activityProperty: ACTIVITY_PROPERTY,
-            ownerLabels,
-            dealsByOwner,
-            capped,
-          });
+        : await ctx.step("format-report", async () =>
+            formatReport({
+              staleDays: STALE_DAYS,
+              portalId: HUBSPOT_PORTAL_ID,
+              activityProperty: ACTIVITY_PROPERTY,
+              ownerLabels,
+              dealsByOwner,
+              capped,
+            }),
+          );
 
     const target = NOTIFICATION_TARGET.trim().toLowerCase();
 
