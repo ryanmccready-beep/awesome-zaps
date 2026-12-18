@@ -69,11 +69,21 @@ const workflow = defineDurable(
       return { skipped: true, reason: "no-post-text", row: rowKey };
     }
 
-    const scheduledAt = scheduledAtIso(cell(values, SCHEDULED_AT_COLUMN));
+    // A durable workflow may only read the clock inside a step.
+    const { scheduledAt, past } = await ctx.step(
+      `check-scheduled-time-${rowKey}`,
+      async () => {
+        const iso = scheduledAtIso(cell(values, SCHEDULED_AT_COLUMN));
+        return {
+          scheduledAt: iso,
+          past: iso ? Date.parse(iso) < Date.now() : false,
+        };
+      },
+    );
     if (!scheduledAt) {
       return { skipped: true, reason: "bad-scheduled-time", row: rowKey };
     }
-    if (Date.parse(scheduledAt) < Date.now()) {
+    if (past) {
       return { skipped: true, reason: "scheduled-time-past", row: rowKey };
     }
 
