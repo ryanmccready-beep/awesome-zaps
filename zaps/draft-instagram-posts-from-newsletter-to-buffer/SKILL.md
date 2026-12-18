@@ -18,7 +18,7 @@ The Zap's code lives at https://github.com/zapier/awesome-zaps/tree/main/zaps/dr
 ## What it does
 
 1. **Trigger:** a new item appears in the newsletter's RSS feed (`rss`, `multi_feed`). Most newsletters publish a public RSS or Atom URL; that feed URL is set on the trigger.
-2. **Workflow** pulls plain text from the issue and collects image URLs from the issue HTML (plus the feed's enclosure URL when the trigger sends one).
+2. **Workflow** pulls plain text from the issue and collects image URLs from the feed item's enclosure, media or thumbnail, then from the issue HTML.
 3. **AI by Zapier** drafts exactly three Instagram captions in the user's voice, each with a different angle. It may attach one image URL from the issue per post when a good match exists.
 4. **Buffer** adds each post to the user's Instagram channel on **Add to Queue**. Posts with an image land in the queue; posts without an image are saved as drafts until someone adds art. The issue link, when used, sits in the caption text (Buffer has no separate link field).
 
@@ -42,7 +42,7 @@ Build with Zapier MCP. If the user wants the Zap kept in their project, copy thi
 1. **Accounts:** bind `buffer` to the user's Buffer connection. `ai` uses AI by Zapier and needs no account of its own. The RSS trigger needs no connection.
 2. **Source:** publish `workflow.ts`, `config.ts`, and both files in `lib/`, with the `REPLACE_` values set to the user's answers. `triggers/new-newsletter-issue.ts` and `connections/` are settings, not code: set the workflow's trigger and connection bindings from them.
 3. **Build guide:** load Zapier's build guide with `get_zapier_skill("zapier:build-workflows")` and follow it to create, test, and publish the workflow.
-4. **Fields:** call `get_trigger_fields` for the RSS `multi_feed` trigger and run a sample read on the user's feed URL before the first test, then map any field names that differ from `workflow.ts` (title, link, description, summary, content, enclosure URL). Inspect Buffer **Add to Queue** (`update`) with the user's connection and confirm `organizationId`, `channelId`, `method`, `text`, `attachment`, `image`, `image_alttext`, and `ig_post_type` match `workflow.ts`.
+4. **Fields:** call `get_trigger_fields` for the RSS `multi_feed` trigger and run a sample read on the user's feed URL before the first test, then map any field names that differ from `workflow.ts` (title, link, description, summary, content, and the image in `raw` as an enclosure, media or thumbnail `@url`). If the sample's image sits somewhere else, add that path to `feedImageFields` in `lib/feed-images.ts`. Inspect Buffer **Add to Queue** (`update`) with the user's connection and confirm `organizationId`, `channelId`, `method`, `text`, `attachment`, `image`, `image_alttext`, and `ig_post_type` match `workflow.ts`.
 
 ## Test it
 

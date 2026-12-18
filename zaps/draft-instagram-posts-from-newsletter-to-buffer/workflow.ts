@@ -13,7 +13,11 @@ import {
   POST_COUNT,
   VOICE_GUIDE,
 } from "./config.ts";
-import { extractImageUrls, pickAllowedImage } from "./lib/feed-images.ts";
+import {
+  extractImageUrls,
+  feedImageFields,
+  pickAllowedImage,
+} from "./lib/feed-images.ts";
 import { postStepSuffix } from "./lib/post-step-suffix.ts";
 
 const sdk = createZapierSdk();
@@ -55,10 +59,7 @@ function plainText(html: string): string {
 
 function imageCandidates(input: z.infer<typeof InputSchema>): string[] {
   const html = input.content || input.description || input.summary || "";
-  const fromHtml = extractImageUrls(html);
-  const enclosure = (input.enclosure_url ?? "").trim();
-  if (enclosure.startsWith("http")) fromHtml.unshift(enclosure);
-  return [...new Set(fromHtml)];
+  return [...new Set([...feedImageFields(input), ...extractImageUrls(html)])];
 }
 
 const workflow = defineDurable(
