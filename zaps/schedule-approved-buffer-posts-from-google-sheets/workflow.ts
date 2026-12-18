@@ -9,6 +9,7 @@ import {
   CHANNEL_COLUMN,
   POST_TEXT_COLUMN,
   SCHEDULED_AT_COLUMN,
+  SHEET_TIME_ZONE,
   STATUS_COLUMN,
   TAGS_COLUMN,
 } from "./config.ts";
@@ -30,11 +31,45 @@ function cell(input: Record<string, unknown>, column: string): string {
   return String(input[key] ?? "").trim();
 }
 
+function zoneOffsetMs(utcMs: number, timeZone: string): number {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      hourCycle: "h23",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+      second: "numeric",
+    })
+      .formatToParts(new Date(utcMs))
+      .map((part) => [part.type, part.value]),
+  );
+  const zoned = Date.UTC(
+    Number(parts.year),
+    Number(parts.month) - 1,
+    Number(parts.day),
+    Number(parts.hour),
+    Number(parts.minute),
+    Number(parts.second),
+  );
+  return zoned - utcMs;
+}
+
+// Sheet times rarely carry an offset, so a time without one is read in SHEET_TIME_ZONE.
 function scheduledAtIso(raw: string): string | null {
   if (!raw) return null;
-  const ms = Date.parse(raw);
-  if (Number.isNaN(ms)) return null;
-  return new Date(ms).toISOString();
+  const parsed = Date.parse(raw);
+  if (Number.isNaN(parsed)) return null;
+  if (
+    /(z|[+-]\d{2}:?\d{2})$/i.test(raw) ||
+    SHEET_TIME_ZONE.startsWith("REPLACE_")
+  ) {
+    return new Date(parsed).toISOString();
+  }
+  const wall = parsed - new Date(parsed).getTimezoneOffset() * 60_000;
+  return new Date(wall - zoneOffsetMs(wall, SHEET_TIME_ZONE)).toISOString();
 }
 
 function tagList(raw: string, column: string): string[] {

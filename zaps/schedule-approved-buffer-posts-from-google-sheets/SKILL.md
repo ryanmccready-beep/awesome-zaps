@@ -27,17 +27,18 @@ The Zap does not edit the spreadsheet.
 
 Each `REPLACE_…` value is set per person. Resolve names to IDs with the user's own connections; don't ask them to paste an ID you can look up.
 
-| Setting                          | Where                                                                                            | What goes there                                                               |
-| -------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| `REPLACE_SPREADSHEET_ID`         | `triggers/updated-row-notify-hook.ts`, `spreadsheet`                                             | The content calendar spreadsheet                                              |
-| `REPLACE_WORKSHEET_ID`           | `triggers/updated-row-notify-hook.ts`, `worksheet`                                               | The tab that holds the calendar rows                                          |
-| `REPLACE_STATUS_COLUMN`          | `config.ts`, `STATUS_COLUMN`; same key in `triggers/updated-row-notify-hook.ts`, `dedupe_column` | The column key (`COL$A` style) for approval status                            |
-| `REPLACE_POST_TEXT_COLUMN`       | `config.ts`, `POST_TEXT_COLUMN`                                                                  | The column key for the post copy                                              |
-| `REPLACE_SCHEDULED_AT_COLUMN`    | `config.ts`, `SCHEDULED_AT_COLUMN`                                                               | The column key for the publish date and time                                  |
-| `REPLACE_CHANNEL_COLUMN`         | `config.ts`, `CHANNEL_COLUMN`                                                                    | The column key for the column that names which Buffer channel the row targets |
-| `REPLACE_BUFFER_ORGANIZATION_ID` | `config.ts`, `BUFFER_ORGANIZATION_ID`                                                            | Their Buffer organization                                                     |
-| `REPLACE_CHANNEL_LABEL`          | `workflow.ts`, `CHANNEL_IDS` key                                                                 | One label that appears in the channel column (for example `LinkedIn`)         |
-| `REPLACE_BUFFER_CHANNEL_ID`      | `workflow.ts`, `CHANNEL_IDS` value                                                               | The Buffer `channelId` for that label                                         |
+| Setting                          | Where                                                                                            | What goes there                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `REPLACE_SPREADSHEET_ID`         | `triggers/updated-row-notify-hook.ts`, `spreadsheet`                                             | The content calendar spreadsheet                                                          |
+| `REPLACE_WORKSHEET_ID`           | `triggers/updated-row-notify-hook.ts`, `worksheet`                                               | The tab that holds the calendar rows                                                      |
+| `REPLACE_STATUS_COLUMN`          | `config.ts`, `STATUS_COLUMN`; same key in `triggers/updated-row-notify-hook.ts`, `dedupe_column` | The column key (`COL$A` style) for approval status                                        |
+| `REPLACE_POST_TEXT_COLUMN`       | `config.ts`, `POST_TEXT_COLUMN`                                                                  | The column key for the post copy                                                          |
+| `REPLACE_SCHEDULED_AT_COLUMN`    | `config.ts`, `SCHEDULED_AT_COLUMN`                                                               | The column key for the publish date and time                                              |
+| `REPLACE_SHEET_TIME_ZONE`        | `config.ts`, `SHEET_TIME_ZONE`                                                                   | The time zone the publish times are written in (IANA name, for example `America/Chicago`) |
+| `REPLACE_CHANNEL_COLUMN`         | `config.ts`, `CHANNEL_COLUMN`                                                                    | The column key for the column that names which Buffer channel the row targets             |
+| `REPLACE_BUFFER_ORGANIZATION_ID` | `config.ts`, `BUFFER_ORGANIZATION_ID`                                                            | Their Buffer organization                                                                 |
+| `REPLACE_CHANNEL_LABEL`          | `workflow.ts`, `CHANNEL_IDS` key                                                                 | One label that appears in the channel column (for example `LinkedIn`)                     |
+| `REPLACE_BUFFER_CHANNEL_ID`      | `workflow.ts`, `CHANNEL_IDS` value                                                               | The Buffer `channelId` for that label                                                     |
 
 Optional columns: set `REPLACE_ATTACHMENT_COLUMN` and `REPLACE_TAGS_COLUMN` in `config.ts` only when the sheet has those columns; leave the `REPLACE_` placeholders when unused.
 
